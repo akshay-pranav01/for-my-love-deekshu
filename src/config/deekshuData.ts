@@ -1,6 +1,6 @@
 // Everything personal lives here.
 // Put a song at public/music/song.mp3 (best), or paste a YouTube link here.
-export const song = 'music/song.mp3'
+export const song = 'https://youtu.be/CVw7iulcI98?si=bMdJytrs7r4I0bRT'
 export const whatsapp = '' // your number with country code, digits only
 
 export const photos = [
