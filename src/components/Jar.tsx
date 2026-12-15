@@ -2,10 +2,10 @@ import {useState} from 'react'
 import {AnimatePresence,motion} from 'framer-motion'
 import {vouchers} from '../config/deekshuData'
 import {Card} from './Games'
+import {audio} from './sfx'
 // Synthesised rattle: paper rolls clicking against glass, in bursts that match each 0.6s shake.
-let ctx:AudioContext|null=null
 function rattle(dur=3.5){try{
- ctx=ctx||new (window.AudioContext||(window as any).webkitAudioContext)();const a=ctx;a.resume?.()
+ const a=audio()
  const t0=a.currentTime,len=a.sampleRate*.05,buf=a.createBuffer(1,len,a.sampleRate),d=buf.getChannelData(0)
  for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(len*.12))
  const out=a.createGain();out.gain.setValueAtTime(.5,t0);out.gain.setValueAtTime(.5,t0+dur-.4);out.gain.linearRampToValueAtTime(0,t0+dur);out.connect(a.destination)
