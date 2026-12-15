@@ -23,7 +23,7 @@ function Sparkles(){
 
 function Polaroid({p,i,neat,board}){
  const [flip,setFlip]=useState(false),[bad,setBad]=useState(false),drag=useRef(false)
- const x=(i%6)*16.3+1.5, y=Math.floor(i/6)*50+2, j=((i*37)%11)-5
+ const cols=Math.ceil(photos.length/2), x=4+(i%cols)*(77/Math.max(1,cols-1)), y=Math.floor(i/cols)*50+2, j=((i*37)%11)-5
  return <motion.div className="pola" drag dragConstraints={board} whileDrag={{scale:1.08,zIndex:30}} whileHover={{zIndex:20}}
    key={String(neat)} style={{left:`${x+(neat?0:j*.8)}%`,top:`${y+(neat?0:j*.7)}%`}}
    initial={{opacity:0,scale:.9}} animate={{opacity:1,scale:1,rotate:neat?0:j*2}}
