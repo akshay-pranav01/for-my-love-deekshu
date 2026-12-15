@@ -3,6 +3,7 @@ import {motion} from 'framer-motion'
 import {art} from './Art'
 import confetti from 'canvas-confetti'
 import {whatsapp} from '../config/deekshuData'
+import {scratch as scratchSound,reward,celebrate} from './sfx'
 
 export const boom=(colors=['#7E22CE','#F472B6','#E4BB55','#ffffff'])=>confetti({particleCount:150,spread:100,origin:{y:.65},colors,disableForReducedMotion:true,zIndex:200})
 
@@ -13,10 +14,10 @@ export function Card({text,n}){
   for(let i=0;i<700;i++){x.fillStyle=Math.random()<.5?'#ffffffaa':'#8a3fb833';x.fillRect(Math.random()*220,Math.random()*300,2,2)}
   x.fillStyle='#8a3fb8';x.font='32px Parisienne';x.textAlign='center';x.fillText('scratch me',110,156)}
   document.fonts.load('32px Parisienne').then(draw,draw)},[])
- const reveal=()=>{if(done)return;setDone(true);boom()}
+ const reveal=()=>{if(done)return;setDone(true);boom();reward()}
  const scratch=e=>{if(!e.buttons||done)return;const c=ref.current!,x=c.getContext('2d')!,r=c.getBoundingClientRect()
   const p=[(e.clientX-r.left)*220/r.width,(e.clientY-r.top)*300/r.height],q=last.current||p;last.current=p
-  x.globalCompositeOperation='destination-out';x.lineWidth=34;x.lineCap='round';x.beginPath();x.moveTo(q[0],q[1]);x.lineTo(p[0]+.1,p[1]);x.stroke()
+  x.globalCompositeOperation='destination-out';x.lineWidth=34;x.lineCap='round';x.beginPath();x.moveTo(q[0],q[1]);x.lineTo(p[0]+.1,p[1]);x.stroke();if(Math.hypot(p[0]-q[0],p[1]-q[1])>1.5||e.type==='pointerdown')scratchSound()
   if(++moves.current%8)return
   const d=x.getImageData(0,0,220,300).data;let clear=0;for(let i=3;i<d.length;i+=64)if(!d[i])clear++
   if(clear/(d.length/64)>.6)reveal()}
@@ -36,7 +37,7 @@ export function Dodge(){
  const near=e=>{const r=no.current!.getBoundingClientRect(); if(Math.hypot(e.clientX-r.x-r.width/2,e.clientY-r.y-r.height/2)<r.width/2+60) run()}
  return <section id="ask" onPointerMove={near}><span className="eyebrow">the final chapter</span><h2>Do you love Achu sooo much?</h2><p className="lede">Choose carefully. (There is only one right answer.)</p>
   <div className="choices">
-   <motion.button className="btn glow yes" whileTap={{scale:.95}} animate={{scale:1+Math.min(n,8)*.08}} onClick={()=>{setWon(true);boom();dlg.current!.showModal()}}>Yes!</motion.button>
+   <motion.button className="btn glow yes" whileTap={{scale:.95}} animate={{scale:1+Math.min(n,8)*.08}} onClick={()=>{setWon(true);boom();celebrate();dlg.current!.showModal()}}>Yes!</motion.button>
    <motion.button ref={no} className="btn no" animate={pos} transition={{type:'spring',stiffness:350,damping:22}} onClick={run} onFocus={run}>{n?taunts[1+(n-1)%5]:'No'}</motion.button>
   </div>
   {won&&<motion.p className="reason" initial={{opacity:0,y:10,filter:'blur(6px)'}} animate={{opacity:1,y:0,filter:'blur(0px)'}}>I knew it.</motion.p>}
