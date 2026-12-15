@@ -5,11 +5,11 @@ export const whatsapp = '' // your number with country code, digits only
 
 export const photos = [
  'The smile that wins every time','My favourite face','Mutta Bonda being cute','Caught you glowing',
- 'This one lives in my head','Pretty, as usual','Sunflower girl','The look!','My whole heart',
+ 'This one lives in my head','The look!','My whole heart',
  'Proof you’re adorable','Miss you here','Us, soon again'
 ].map((caption,i)=>({src:`photos/deekshu-${i+1}.jpg`,caption,note:[
  'This smile can undo my worst day.','I could look at this face for hours and still want more.','Cheeks like this deserve a protection squad. I volunteer.','You glow and you don’t even try.',
- 'I replay this one in my head during boring hours.','You, being effortlessly pretty. Again. Unfair.','Even sunflowers would turn to look at you.','That look. I surrender, every time.',
+ 'I replay this one in my head during boring hours.','That look. I surrender, every time.',
  'Everything I like about home, in one person.','Exhibit A, B and C: you are adorable.','Saved for the days the distance feels long.','Next photo like this, I’m standing beside you.'][i]}))
 
 export const vouchers = [
